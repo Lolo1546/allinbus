@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AllinBus - El mejor transporte interprovincial del Perú</title>
+  <meta name="description" content="AllinBus - Transporte interprovincial del Perú. Viaja con seguridad y comodidad.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚌</text></svg>">
+</head>
+<body>
+
+  <!-- ================================
+       POPUP INICIAL
+       ================================ -->
+  <div class="popup-overlay hidden-start" id="popup-overlay" style="opacity:0;transition:opacity 0.5s ease;">
+    <div class="popup-box">
+      <div class="popup-icon">⚠️</div>
+      <h2>ATEN<span>CIÓN</span></h2>
+      <p>Esta <strong>no es la página oficial</strong> de AllinBus.</p>
+      <p>Visita su web oficial:<br>
+        <a href="https://www.allinbus.pe/" target="_blank" rel="noopener">https://www.allinbus.pe/</a>
+      </p>
+      <p style="font-size:0.85rem; margin-top:8px; color:rgba(255,255,255,0.6);">
+        Esta página fue creada con el motivo de disfrutar las rutas del Perú entre jugadores de <strong style="color:#3d8bff;">PeruServer</strong>.
+      </p>
+      <button class="popup-btn" id="popup-close">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ================================
+       HEADER
+       ================================ -->
+  <header id="main-header">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚌</div>
+      <div class="logo-text">
+        <span class="white">Allin</span><span class="blue">Bus</span>
+      </div>
+    </a>
+
+    <div class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav id="main-nav">
+      <a href="nosotros.html">Nosotros</a>
+      <a href="#" data-scroll="equipo">Conductores</a>
+      <a href="#" data-scroll="rutas">Destino</a>
+      <a href="#" data-scroll="clips">Clips</a>
+      <a href="#" data-scroll="galeria">Fotos</a>
+      <a href="https://www.allinbus.pe/" target="_blank" class="nav-postula">Postula</a>
+    </nav>
+  </header>
+
+  <!-- ================================
+       HERO SECTION
+       ================================ -->
+  <section class="hero" id="hero">
+    <!-- Slider -->
+    <div class="hero-slider">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+
+    <!-- Video BG -->
+    <div class="hero-video-bg" id="hero-video-bg">
+      <video id="hero-video" muted playsinline></video>
+    </div>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-brand">
+          <span class="w">Allin</span><span class="b">Bus</span>
+        </div>
+        <div class="hero-subtitle">el mejor transporte INTERPROVINCIAL DEL PERU.</div>
+        <div class="hero-desc">¡Nuevas aventuras esperan por ti!</div>
+        <a href="#" class="hero-btn">Se parte de nosotros, postula</a>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow prev" aria-label="Anterior">&#8592;</button>
+    <button class="slider-arrow next" aria-label="Siguiente">&#8594;</button>
+
+    <!-- Dots -->
+    <div class="slider-dots">
+      <button class="slider-dot active" aria-label="Slide 1"></button>
+      <button class="slider-dot" aria-label="Slide 2"></button>
+      <button class="slider-dot" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- ================================
+       RUTAS + EQUIPO
+       ================================ -->
+  <section class="rutas-equipo" id="rutas">
+    <div class="rutas-equipo-grid">
+
+      <!-- RUTAS -->
+      <div>
+        <div class="section-header fade-in-up">
+          <div class="section-icon">📍</div>
+          <h2 class="section-title">RUTAS</h2>
+        </div>
+        <div class="map-container fade-in-up">
+          <!-- Puedes reemplazar con Google Maps embed o Leaflet -->
+          <div class="map-placeholder">
+            <div style="font-size:48px;margin-bottom:12px;">🗺️</div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,0.5);">Mapa de Rutas del Perú</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;">Integra Google Maps o Leaflet aquí</div>
+          </div>
+          <!-- Ejemplo iframe Google Maps:
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=..." 
+            allowfullscreen="" loading="lazy">
+          </iframe>
+          -->
+        </div>
+      </div>
+
+      <!-- EQUIPO -->
+      <div id="equipo">
+        <div class="section-header fade-in-up">
+          <div class="section-icon">👥</div>
+          <h2 class="section-title">EQUIPO</h2>
+        </div>
+        <div id="team-container" class="fade-in-up">
+          <!-- Rendered by JS -->
+          <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.4);">Cargando equipo...</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================
+       CLIPS DESTACADOS
+       ================================ -->
+  <section class="clips-section" id="clips">
+    <div class="section-header fade-in-up">
+      <div class="section-icon">🎬</div>
+      <h2 class="section-title">CLIPS DESTACADOS</h2>
+    </div>
+    <div class="clips-grid fade-in-up" id="clips-container">
+      <!-- Rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ================================
+       GALERÍA
+       ================================ -->
+  <section class="gallery-section" id="galeria">
+    <div class="section-header fade-in-up">
+      <div class="section-icon">🖼️</div>
+      <h2 class="section-title">GALERÍA DE FOTOS</h2>
+    </div>
+    <div class="gallery-grid fade-in-up">
+      <div class="gallery-grid-left" id="gallery-left">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="gallery-featured" id="gallery-featured">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================
+       FOOTER
+       ================================ -->
+  <footer>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚌</div>
+      <div class="logo-text">
+        <span class="white">Allin</span><span class="blue">Bus</span>
+      </div>
+    </a>
+    <div class="footer-copy" id="footer-copy">
+      2026 Copyright Allinbus - Desarrollado por ILIVAS.
+    </div>
+    <a href="#" class="footer-reclamaciones" id="footer-reclamaciones">
+      📋 Libro de reclamaciones
+    </a>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" aria-label="Cerrar">✕</button>
+    <img src="" alt="AllinBus">
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Popup fade in
+    window.addEventListener('load', () => {
+      const overlay = document.getElementById('popup-overlay');
+      if (overlay) {
+        setTimeout(() => { overlay.style.opacity = '1'; }, 200);
+      }
+    });
+  </script>
+</body>
+</html>

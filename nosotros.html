@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros - AllinBus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .nosotros-hero {
+      padding: 140px 80px 80px;
+      background: linear-gradient(180deg, #0a1525 0%, var(--bg-dark) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nosotros-hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(21,101,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .nosotros-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+    }
+
+    .nosotros-hero h1 span { color: var(--blue-primary); }
+
+    .nosotros-hero p {
+      font-family: var(--font-text);
+      font-size: 1.1rem;
+      color: var(--white-80);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 60px 80px;
+      background: var(--bg-card);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--blue-primary);
+      box-shadow: var(--shadow-blue);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--blue-primary);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--white-80);
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .about-content {
+      padding: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .about-text h2 span { color: var(--blue-primary); }
+
+    .about-text p {
+      font-family: var(--font-text);
+      font-size: 1rem;
+      color: var(--white-80);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .value-card {
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .value-card:hover {
+      border-color: var(--border-blue);
+      background: var(--bg-card2);
+    }
+
+    .value-icon { font-size: 28px; margin-bottom: 10px; }
+    .value-title { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+    .value-desc { font-family: var(--font-text); font-size: 0.85rem; color: var(--white-50); line-height: 1.5; }
+
+    @media (max-width: 768px) {
+      .nosotros-hero { padding: 120px 24px 60px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .about-content { grid-template-columns: 1fr; padding: 40px 24px; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="main-header" class="scrolled">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚌</div>
+      <div class="logo-text"><span class="white">Allin</span><span class="blue">Bus</span></div>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <nav id="main-nav">
+      <a href="nosotros.html" style="color:var(--white)">Nosotros</a>
+      <a href="index.html#equipo">Conductores</a>
+      <a href="index.html#rutas">Destino</a>
+      <a href="index.html#clips">Clips</a>
+      <a href="index.html#galeria">Fotos</a>
+      <a href="https://www.allinbus.pe/" target="_blank" class="nav-postula">Postula</a>
+    </nav>
+  </header>
+
+  <section class="nosotros-hero">
+    <h1>SOBRE <span>ALLINBUS</span></h1>
+    <p>Somos la empresa de transporte interprovincial que conecta a los peruanos con sus destinos más queridos. Con seguridad, comodidad y pasión por las rutas del Perú.</p>
+  </section>
+
+  <div class="stats-grid">
+    <div class="stat-card fade-in-up">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Rutas Activas</div>
+    </div>
+    <div class="stat-card fade-in-up">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Años de Experiencia</div>
+    </div>
+    <div class="stat-card fade-in-up">
+      <div class="stat-number">100K+</div>
+      <div class="stat-label">Pasajeros Anuales</div>
+    </div>
+    <div class="stat-card fade-in-up">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Unidades de Flota</div>
+    </div>
+  </div>
+
+  <section class="about-content">
+    <div class="about-text fade-in-up">
+      <h2>NUESTRA <span>HISTORIA</span></h2>
+      <p>AllinBus nació con una misión clara: conectar a las ciudades y comunidades del Perú con un servicio de transporte interprovincial seguro, puntual y confortable.</p>
+      <p>Desde nuestros inicios hemos recorrido miles de kilómetros de las hermosas carreteras peruanas, llevando pasajeros desde la costa hasta la sierra y la selva, siempre con el compromiso de ofrecer la mejor experiencia de viaje.</p>
+      <p>Hoy somos orgullo de los peruanos, especialmente de la comunidad de <strong>PeruServer</strong>, quienes disfrutan de nuestras rutas en cada aventura.</p>
+    </div>
+    <div class="values-grid fade-in-up">
+      <div class="value-card">
+        <div class="value-icon">🛡️</div>
+        <div class="value-title">SEGURIDAD</div>
+        <div class="value-desc">Flota moderna con revisiones técnicas periódicas y conductores certificados.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⏰</div>
+        <div class="value-title">PUNTUALIDAD</div>
+        <div class="value-desc">Cumplimos nuestros horarios para que llegues a tiempo a tu destino.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💺</div>
+        <div class="value-title">COMODIDAD</div>
+        <div class="value-desc">Asientos reclinables, aire acondicionado y WiFi en todas nuestras unidades.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">SERVICIO</div>
+        <div class="value-desc">Atención personalizada desde la reserva hasta llegar a tu destino.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🚌</div>
+      <div class="logo-text"><span class="white">Allin</span><span class="blue">Bus</span></div>
+    </a>
+    <div class="footer-copy">2026 Copyright Allinbus - Desarrollado por ILIVAS.</div>
+    <a href="#" class="footer-reclamaciones">📋 Libro de reclamaciones</a>
+  </footer>
+
+  <script>
+    // Header scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+    // Fade in observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in-up').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

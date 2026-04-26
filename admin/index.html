@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - AllinBus</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ================================
+       LOGIN
+       ================================ -->
+  <div id="login-section" class="login-page" style="display:flex;">
+    <div class="login-box">
+      <div class="login-logo">
+        <div class="logo-text"><span class="w">Allin</span><span class="b">Bus</span></div>
+        <small>Panel de Administración</small>
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" id="login-user" class="form-control" placeholder="admin" autocomplete="username" value="admin">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-pass" class="form-control" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">🔐 Ingresar</button>
+      </form>
+      <div class="alert alert-info" style="margin-top:16px;font-size:0.78rem;">
+        Credenciales por defecto: <strong>admin</strong> / <strong>allinbus2026</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================
+       ADMIN LAYOUT
+       ================================ -->
+  <div id="admin-section" class="admin-layout" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="w">Allin</span><span class="b">Bus</span>
+          <small>Admin Panel</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">📊</span> Dashboard
+        </button>
+
+        <div class="nav-section-label">Contenido</div>
+        <button class="nav-item" data-page="hero">
+          <span class="nav-icon">🎬</span> Hero / Slider
+        </button>
+        <button class="nav-item" data-page="team">
+          <span class="nav-icon">👥</span> Conductores
+        </button>
+        <button class="nav-item" data-page="textos">
+          <span class="nav-icon">✏️</span> Textos
+        </button>
+        <button class="nav-item" data-page="footer">
+          <span class="nav-icon">🔚</span> Footer
+        </button>
+
+        <div class="nav-section-label">Media</div>
+        <button class="nav-item" data-page="media">
+          <span class="nav-icon">🖼️</span> Imágenes
+        </button>
+        <button class="nav-item" data-page="videos">
+          <span class="nav-icon">🎥</span> Videos / Clips
+        </button>
+
+        <div class="nav-section-label">Herramientas</div>
+        <a href="../index.html" target="_blank" class="nav-item">
+          <span class="nav-icon">🌐</span> Ver Web
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;" onclick="logout()">
+          🚪 Cerrar Sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="page-title" id="page-title">📊 Dashboard</div>
+        <div class="topbar-actions">
+          <span id="server-badge" style="font-size:0.8rem;font-weight:600;">🟡 Modo local</span>
+          <button class="btn btn-success btn-sm" onclick="exportJSON()">⬇️ Exportar JSON</button>
+          <div class="user-badge">👤 Admin</div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content-area">
+
+        <!-- ========================
+             DASHBOARD
+             ======================== -->
+        <div class="panel active" id="panel-dashboard">
+          <div class="stats-row">
+            <div class="stat-widget">
+              <div class="stat-widget-icon">👥</div>
+              <div class="stat-widget-value" id="stat-drivers">0</div>
+              <div class="stat-widget-label">Conductores</div>
+            </div>
+            <div class="stat-widget">
+              <div class="stat-widget-icon">🖼️</div>
+              <div class="stat-widget-value" id="stat-slides">0</div>
+              <div class="stat-widget-label">Slides</div>
+            </div>
+            <div class="stat-widget">
+              <div class="stat-widget-icon">🎥</div>
+              <div class="stat-widget-value" id="stat-clips">0</div>
+              <div class="stat-widget-label">Clips</div>
+            </div>
+            <div class="stat-widget">
+              <div class="stat-widget-icon">📷</div>
+              <div class="stat-widget-value" id="stat-gallery">0</div>
+              <div class="stat-widget-label">Galería</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🚀 Accesos Rápidos</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button class="btn btn-secondary" onclick="navigateTo('hero')">🎬 Editar texto del Hero</button>
+                <button class="btn btn-secondary" onclick="navigateTo('team')">👥 Gestionar conductores</button>
+                <button class="btn btn-secondary" onclick="navigateTo('media')">🖼️ Subir imágenes</button>
+                <button class="btn btn-secondary" onclick="navigateTo('videos')">🎥 Subir videos</button>
+                <button class="btn btn-success" onclick="exportJSON()">⬇️ Exportar content.json</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">ℹ️ Instrucciones</div>
+              </div>
+              <div class="alert alert-info" style="margin-bottom:12px;">
+                <strong>Modo de uso:</strong> Este panel gestiona el archivo <code>data/content.json</code>.
+              </div>
+              <div style="font-size:0.85rem;color:var(--white-50);line-height:1.8;">
+                <p>1. Edita el contenido desde los paneles</p>
+                <p>2. Haz clic en <strong style="color:var(--blue-light);">Exportar JSON</strong></p>
+                <p>3. Reemplaza <code>data/content.json</code> con el archivo descargado</p>
+                <p>4. Coloca los archivos media en las carpetas <code>uploads/</code></p>
+                <p>5. Actualiza la página principal para ver los cambios</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================
+             HERO
+             ======================== -->
+        <div class="panel" id="panel-hero">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎬 Textos del Hero</div>
+              <button class="btn btn-primary btn-sm" onclick="saveHero()">💾 Guardar</button>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Título (parte blanca)</label>
+                <input type="text" id="hero-title-white" class="form-control" placeholder="Allin">
+              </div>
+              <div class="form-group">
+                <label>Título (parte azul)</label>
+                <input type="text" id="hero-title-blue" class="form-control" placeholder="Bus">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Subtítulo</label>
+              <input type="text" id="hero-subtitle" class="form-control" placeholder="el mejor transporte INTERPROVINCIAL DEL PERU.">
+            </div>
+            <div class="form-group">
+              <label>Descripción</label>
+              <input type="text" id="hero-description" class="form-control" placeholder="¡Nuevas aventuras esperan por ti!">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Texto del botón</label>
+                <input type="text" id="hero-btn-text" class="form-control" placeholder="Se parte de nosotros, postula">
+              </div>
+              <div class="form-group">
+                <label>URL del botón</label>
+                <input type="url" id="hero-btn-url" class="form-control" placeholder="https://...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>URL del botón "Postula" (navbar)</label>
+              <input type="url" id="postula-url" class="form-control" placeholder="https://www.allinbus.pe/postula">
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================
+             TEAM
+             ======================== -->
+        <div class="panel" id="panel-team">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👥 Conductores / Equipo</div>
+              <button class="btn btn-primary btn-sm" onclick="openAddMember()">➕ Agregar</button>
+            </div>
+            <div class="alert alert-info">
+              Máximo 3 conductores por fila. Los roles <strong>jefe</strong>, <strong>programador</strong> y <strong>admin</strong> tienen descripción visible. Los de rol <strong>otros</strong> solo muestran nombre por defecto.
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Rol</th>
+                  <th>Descripción</th>
+                  <th>Mostrar Desc.</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="team-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--white-50);">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ========================
+             TEXTOS
+             ======================== -->
+        <div class="panel" id="panel-textos">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">✏️ Editar Textos</div>
+            </div>
+            <div class="alert alert-warning">
+              Para editar textos del Hero (título, subtítulo, botón), ve al panel <strong>Hero / Slider</strong>.
+              Para conductores, usa el panel <strong>Conductores</strong>.
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+              <button class="btn btn-secondary" style="padding:20px;" onclick="navigateTo('hero')">🎬 Editar Hero</button>
+              <button class="btn btn-secondary" style="padding:20px;" onclick="navigateTo('team')">👥 Editar Conductores</button>
+              <button class="btn btn-secondary" style="padding:20px;" onclick="navigateTo('footer')">🔚 Editar Footer</button>
+              <button class="btn btn-secondary" style="padding:20px;" onclick="navigateTo('media')">🖼️ Gestionar Imágenes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================
+             FOOTER
+             ======================== -->
+        <div class="panel" id="panel-footer">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔚 Editar Footer</div>
+              <button class="btn btn-primary btn-sm" onclick="saveFooter()">💾 Guardar</button>
+            </div>
+            <div class="form-group">
+              <label>Texto de copyright</label>
+              <input type="text" id="footer-copyright" class="form-control" placeholder="2026 Copyright Allinbus - Desarrollado por ILIVAS.">
+            </div>
+            <div class="form-group">
+              <label>URL Libro de Reclamaciones</label>
+              <input type="url" id="footer-reclamaciones-url" class="form-control" placeholder="https://...">
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================
+             MEDIA - IMÁGENES
+             ======================== -->
+        <div class="panel" id="panel-media">
+          <div class="grid-2">
+
+            <!-- Slider -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🖼️ Imágenes del Slider</div>
+              </div>
+              <div class="alert alert-info" style="font-size:0.8rem;">Coloca los archivos en <code>uploads/slider/</code> y registra el nombre aquí.</div>
+              <div class="upload-area" onclick="document.getElementById('slider-file-input').click()">
+                <div class="upload-icon">🖼️</div>
+                <div class="upload-text">Clic o arrastra imágenes del <strong>slider</strong></div>
+                <div class="upload-hint">JPG, PNG, WebP (máx. 3 slides)</div>
+                <input type="file" id="slider-file-input" accept="image/*" multiple style="display:none;"
+                       onchange="handleImageUpload(this, 'slider')">
+              </div>
+              <div style="margin-top:16px;">
+                <div id="slider-grid" class="media-grid"></div>
+              </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📷 Galería de Fotos</div>
+              </div>
+              <div class="alert alert-info" style="font-size:0.8rem;">Coloca los archivos en <code>uploads/gallery/</code>.</div>
+              <div class="upload-area" onclick="document.getElementById('gallery-file-input').click()">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Clic o arrastra imágenes de la <strong>galería</strong></div>
+                <div class="upload-hint">JPG, PNG, WebP</div>
+                <input type="file" id="gallery-file-input" accept="image/*" multiple style="display:none;"
+                       onchange="handleImageUpload(this, 'gallery')">
+              </div>
+              <div style="margin-top:16px;">
+                <div id="gallery-grid-admin" class="media-grid"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Drivers photos -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👤 Fotos de Conductores</div>
+            </div>
+            <div class="alert alert-info" style="font-size:0.8rem;">
+              Las fotos de conductores se asignan desde el panel <strong>Conductores</strong>. 
+              Coloca los archivos en <code>uploads/drivers/</code> y asigna la ruta en el perfil del conductor.
+            </div>
+            <div class="upload-area" onclick="document.getElementById('driver-photo-input').click()">
+              <div class="upload-icon">👤</div>
+              <div class="upload-text">Clic para registrar foto de conductor</div>
+              <div class="upload-hint">JPG, PNG circular recomendado</div>
+              <input type="file" id="driver-photo-input" accept="image/*" multiple style="display:none;"
+                     onchange="showToast('Coloca los archivos en uploads/drivers/ y asígnalos en el perfil', 'info')">
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================
+             VIDEOS
+             ======================== -->
+        <div class="panel" id="panel-videos">
+          <div class="grid-2">
+
+            <!-- Hero video -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🎬 Video del Hero</div>
+              </div>
+              <div class="alert alert-info" style="font-size:0.8rem;">Se reproduce automáticamente después del slider. Colócalo en <code>uploads/hero-video/</code>.</div>
+              <div class="upload-area" onclick="document.getElementById('hero-video-input').click()">
+                <div class="upload-icon">🎬</div>
+                <div class="upload-text">Clic para seleccionar <strong>video del hero</strong></div>
+                <div class="upload-hint">MP4, WebM (recomendado: sin audio o muted)</div>
+                <input type="file" id="hero-video-input" accept="video/*" style="display:none;"
+                       onchange="handleVideoUpload(this, 'hero-video')">
+              </div>
+              <div style="margin-top:12px;font-size:0.85rem;color:var(--white-50);" id="hero-video-name">
+                Video actual: <span style="color:var(--blue-light);" id="hero-video-filename">Ninguno</span>
+              </div>
+            </div>
+
+            <!-- Clips -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🎥 Clips Destacados</div>
+              </div>
+              <div class="alert alert-info" style="font-size:0.8rem;">Los clips se reproducen automáticamente al aparecer en pantalla. Colócalos en <code>uploads/clips/</code>.</div>
+              <div class="upload-area" onclick="document.getElementById('clips-input').click()">
+                <div class="upload-icon">🎥</div>
+                <div class="upload-text">Clic para agregar <strong>clips</strong></div>
+                <div class="upload-hint">MP4, WebM (máx. 3 clips recomendados)</div>
+                <input type="file" id="clips-input" accept="video/*" multiple style="display:none;"
+                       onchange="Array.from(this.files).forEach(f => handleVideoUpload({files:[f]}, 'clips'))">
+              </div>
+              <div style="margin-top:12px;">
+                <div id="clips-list" style="font-size:0.85rem;color:var(--white-50);">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Clips Registrados</div>
+              <button class="btn btn-primary btn-sm" onclick="renderClipsList()">🔄 Actualizar</button>
+            </div>
+            <table class="data-table" id="clips-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>URL</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="clips-tbody">
+                <tr><td colspan="4" style="text-align:center;color:var(--white-50);">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </main><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+
+  <!-- ================================
+       MEMBER MODAL
+       ================================ -->
+  <div class="modal-overlay" id="member-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="member-modal-title">Agregar Conductor</div>
+        <button class="modal-close" onclick="closeModal('member-modal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Nombre completo *</label>
+        <input type="text" id="member-name" class="form-control" placeholder="Carlos Mendoza">
+      </div>
+
+      <div class="form-group">
+        <label>Rol</label>
+        <select id="member-role" class="form-control">
+          <option value="jefe">Jefe</option>
+          <option value="programador">Programador</option>
+          <option value="admin">Admin</option>
+          <option value="otros">Otros</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea id="member-desc" class="form-control" placeholder="Líder del equipo, enfocado en la excelencia del servicio." rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="member-show-desc" style="width:16px;height:16px;accent-color:var(--blue);">
+          Mostrar descripción en la web
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>Ruta de imagen (relativa a raíz del proyecto)</label>
+        <input type="text" id="member-image" class="form-control" placeholder="uploads/drivers/carlos.jpg">
+        <small style="color:var(--white-50);font-size:0.75rem;margin-top:4px;display:block;">
+          Coloca la imagen en la carpeta <code>uploads/drivers/</code>
+        </small>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" onclick="saveMember()" style="flex:1;">💾 Guardar</button>
+        <button class="btn btn-secondary" onclick="closeModal('member-modal')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/admin.js"></script>
+  <script>
+    // Render clips table
+    function renderClipsList() {
+      const tbody = document.getElementById('clips-tbody');
+      if (!tbody) return;
+      const clips = currentData.clips || [];
+      if (!clips.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--white-50);padding:20px;">No hay clips.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = clips.map((c, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td>${c.title || c.url?.split('/').pop() || '-'}</td>
+          <td style="color:var(--white-50);font-size:0.8rem;">${c.url || '-'}</td>
+          <td>
+            <button class="btn btn-sm btn-danger" onclick="removeClip(${c.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function removeClip(id) {
+      if (!confirm('¿Eliminar este clip?')) return;
+      currentData.clips = (currentData.clips || []).filter(c => c.id !== id);
+      renderClipsList();
+      updateStats();
+      saveData();
+      showToast('Clip eliminado', 'success');
+    }
+
+    // Update hero video name on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const name = document.getElementById('hero-video-filename');
+        if (name && currentData.hero?.video_url) {
+          name.textContent = currentData.hero.video_url.split('/').pop();
+        }
+        renderClipsList();
+      }, 800);
+    });
+
+    // Render footer form on panel nav
+    document.querySelector('[data-page="footer"]').addEventListener('click', () => {
+      setTimeout(() => {
+        const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+        setVal('footer-copyright', currentData.footer?.copyright);
+        setVal('footer-reclamaciones-url', currentData.footer?.reclamaciones_url);
+      }, 50);
+    });
+
+    // Render clips list on panel nav
+    document.querySelector('[data-page="videos"]').addEventListener('click', () => {
+      setTimeout(renderClipsList, 50);
+    });
+  </script>
+</body>
+</html>

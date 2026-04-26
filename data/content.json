@@ -1,0 +1,150 @@
+{
+  "hero": {
+    "title_white": "Allin",
+    "title_blue": "Bus",
+    "subtitle": "el mejor transporte INTERPROVINCIAL DEL PERU.",
+    "description": "¡Nuevas aventuras esperan por ti!",
+    "button_text": "Se parte de nosotros, postula",
+    "button_url": "https://www.allinbus.pe/postula",
+    "video_url": "uploads/hero-video/hero.mp4",
+    "slider_images": [
+      "uploads/slider/slide1.jpg",
+      "uploads/slider/slide2.jpg",
+      "uploads/slider/slide3.jpg"
+    ]
+  },
+  "team": [
+    {
+      "id": 1,
+      "name": "Carlos Mendoza",
+      "role": "jefe",
+      "description": "Líder del equipo, enfocado en la excelencia del servicio.",
+      "image": "uploads/drivers/carlos.jpg",
+      "show_description": true
+    },
+    {
+      "id": 2,
+      "name": "Luis Ramírez",
+      "role": "programador",
+      "description": "Desarrollador de sistemas y soluciones tecnológicas.",
+      "image": "uploads/drivers/luis.jpg",
+      "show_description": true
+    },
+    {
+      "id": 3,
+      "name": "Miguel Torres",
+      "role": "admin",
+      "description": "Administración y control de operaciones.",
+      "image": "uploads/drivers/miguel.jpg",
+      "show_description": true
+    },
+    {
+      "id": 4,
+      "name": "Jorge Huamán",
+      "role": "admin",
+      "description": "Gestión administrativa y soporte general.",
+      "image": "uploads/drivers/jorge.jpg",
+      "show_description": true
+    },
+    {
+      "id": 5,
+      "name": "Pedro Gómez",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/pedro.jpg",
+      "show_description": false
+    },
+    {
+      "id": 6,
+      "name": "Daniel Quispe",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/daniel.jpg",
+      "show_description": false
+    },
+    {
+      "id": 7,
+      "name": "Edgar Ramos",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/edgar.jpg",
+      "show_description": false
+    },
+    {
+      "id": 8,
+      "name": "Roberto Silva",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/roberto.jpg",
+      "show_description": false
+    },
+    {
+      "id": 9,
+      "name": "Andrés Flores",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/andres.jpg",
+      "show_description": false
+    },
+    {
+      "id": 10,
+      "name": "Walter Soto",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/walter.jpg",
+      "show_description": false
+    },
+    {
+      "id": 11,
+      "name": "Jhonatan Cruz",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/jhonatan.jpg",
+      "show_description": false
+    },
+    {
+      "id": 12,
+      "name": "Diego Valencia",
+      "role": "otros",
+      "description": "",
+      "image": "uploads/drivers/diego.jpg",
+      "show_description": false
+    }
+  ],
+  "clips": [
+    {
+      "id": 1,
+      "url": "uploads/clips/clip1.mp4",
+      "thumbnail": "uploads/clips/thumb1.jpg",
+      "title": "AllinBus en ruta"
+    },
+    {
+      "id": 2,
+      "url": "uploads/clips/clip2.mp4",
+      "thumbnail": "uploads/clips/thumb2.jpg",
+      "title": "Atardecer en la carretera"
+    },
+    {
+      "id": 3,
+      "url": "uploads/clips/clip3.mp4",
+      "thumbnail": "uploads/clips/thumb3.jpg",
+      "title": "Paisajes del Perú"
+    }
+  ],
+  "gallery": [
+    "uploads/gallery/foto1.jpg",
+    "uploads/gallery/foto2.jpg",
+    "uploads/gallery/foto3.jpg",
+    "uploads/gallery/foto4.jpg",
+    "uploads/gallery/foto5.jpg",
+    "uploads/gallery/foto6.jpg",
+    "uploads/gallery/foto7.jpg",
+    "uploads/gallery/foto8.jpg",
+    "uploads/gallery/featured.jpg"
+  ],
+  "footer": {
+    "copyright": "2026 Copyright Allinbus - Desarrollado por ILIVAS.",
+    "reclamaciones_url": "#"
+  },
+  "postula_url": "https://www.allinbus.pe/postula"
+}
